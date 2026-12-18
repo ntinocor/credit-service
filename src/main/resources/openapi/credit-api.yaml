@@ -826,6 +826,68 @@
           }
         }
       }
+    },
+    "/api/v1/credits/reports/products": {
+      "get": {
+        "operationId": "reportCreditProducts",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Activity grouped by credit product",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string"
+                      },
+                      "products": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "movements": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "charges": {
+                        "type": "number"
+                      },
+                      "payments": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid interval"
+          }
+        }
+      }
     }
   },
   "components": {
