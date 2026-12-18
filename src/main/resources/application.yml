@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: credit-service
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://127.0.0.1:27017/credit_db}
+server:
+  port: ${SERVER_PORT:8083}
+bank:
+  customer-url: ${CUSTOMER_URL:http://localhost:8081}
+eureka:
+  client:
+    enabled: ${EUREKA_ENABLED:false}
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+resilience4j:
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: 2s
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
